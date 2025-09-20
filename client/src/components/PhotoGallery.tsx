@@ -6,6 +6,7 @@ import trainImage2 from "@assets/WhatsApp Image 2025-04-08 at 20.26.50_24f7e14f_
 import happyMoments1 from "@assets/WhatsApp Image 2025-04-08 at 20.26.57_47cd5b54_1758350052199.jpg";
 import happyMoments2 from "@assets/WhatsApp Image 2025-04-08 at 20.26.57_682ae6be_1758350052200.jpg";
 import streetAdventure from "@assets/WhatsApp Image 2025-04-08 at 20.26.57_e45309b3_1758350052200.jpg";
+import festivalImage from "@assets/WhatsApp Image 2025-03-27 at 22.12.46_171e386a_1758350052197.jpg";
 
 export default function PhotoGallery() {
   const photos = [
@@ -35,7 +36,7 @@ export default function PhotoGallery() {
       description: "Fun times exploring markets and streets",
     },
     {
-      src: trainImage1,
+      src: festivalImage,
       caption: "Festival celebrations 🎊",
       description: "Special occasions and celebrations",
     },
