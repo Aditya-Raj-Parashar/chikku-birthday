@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import CountdownTimer from "./CountdownTimer";
 import PhotoGallery from "./PhotoGallery";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,8 @@ interface BirthdaySlidesProps {
 }
 
 export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney }: BirthdaySlidesProps) {
+  const [isBirthdayTime, setIsBirthdayTime] = useState(false);
+  
   const slideVariants = {
     enter: { x: "100%", opacity: 0 },
     center: { x: 0, opacity: 1 },
@@ -115,9 +118,9 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
         >
           <Card className="bg-card/80 backdrop-blur-sm shadow-2xl">
             <CardContent className="p-8">
-              <CountdownTimer />
+              <CountdownTimer onBirthdayReached={setIsBirthdayTime} />
               <p className="mt-6 text-lg md:text-xl text-foreground">
-                of celebration and joy! 🎉
+                {isBirthdayTime ? "Happy Birthday! 🎉" : "of celebration and joy! 🎉"}
               </p>
             </CardContent>
           </Card>
@@ -129,11 +132,12 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
           variants={contentVariants}
         >
           <Button 
-            className="bg-secondary hover:bg-secondary/80 text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium transition-all hover:scale-105" 
+            className="bg-secondary hover:bg-secondary/80 text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium transition-all hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed" 
             onClick={nextSlide}
+            disabled={!isBirthdayTime}
             data-testid="button-continue"
           >
-            Continue →
+            {isBirthdayTime ? "Continue →" : "Wait for the countdown..."}
           </Button>
         </motion.div>
       </div>

@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 
-export default function CountdownTimer() {
+interface CountdownTimerProps {
+  onBirthdayReached?: (isBirthday: boolean) => void;
+}
+
+export default function CountdownTimer({ onBirthdayReached }: CountdownTimerProps = {}) {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -13,11 +17,11 @@ export default function CountdownTimer() {
       const now = new Date().getTime();
       const today = new Date();
       const currentYear = today.getFullYear();
-      let birthday = new Date(currentYear, 3, 8); // April 8th (month is 0-indexed)
+      let birthday = new Date(currentYear, 8, 21); // September 21st (month is 0-indexed)
       
       // If birthday has passed this year, set it for next year
       if (birthday < today) {
-        birthday = new Date(currentYear + 1, 3, 8);
+        birthday = new Date(currentYear + 1, 8, 21);
       }
 
       const distance = birthday.getTime() - now;
@@ -33,6 +37,12 @@ export default function CountdownTimer() {
         // Birthday is today!
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
       }
+      
+      // Notify parent component about birthday status
+      const isBirthdayTime = distance <= 0;
+      if (onBirthdayReached) {
+        onBirthdayReached(isBirthdayTime);
+      }
     };
 
     calculateTimeLeft();
@@ -42,6 +52,9 @@ export default function CountdownTimer() {
   }, []);
 
   const formatNumber = (num: number) => num.toString().padStart(2, '0');
+  
+  // Check if it's birthday time (all values are 0)
+  const isBirthdayTime = timeLeft.days === 0 && timeLeft.hours === 0 && timeLeft.minutes === 0 && timeLeft.seconds === 0;
 
   return (
     <div className="grid grid-cols-4 gap-4 text-center" data-testid="countdown-timer">
