@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import trainImage1 from "@assets/WhatsApp Image 2025-04-08 at 20.26.43_f7237d5c_1758350052199.jpg";
