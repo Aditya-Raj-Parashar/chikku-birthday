@@ -1,10 +1,6 @@
 import { useState, useEffect } from "react";
 
-interface CountdownTimerProps {
-  onCountdownEnd?: () => void;
-}
-
-export default function CountdownTimer({ onCountdownEnd }: CountdownTimerProps) {
+export default function CountdownTimer() {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
@@ -15,11 +11,16 @@ export default function CountdownTimer({ onCountdownEnd }: CountdownTimerProps) 
   useEffect(() => {
     const calculateTimeLeft = () => {
       const now = new Date().getTime();
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      tomorrow.setHours(0, 0, 0, 0); // Set to midnight tomorrow
+      const today = new Date();
+      const currentYear = today.getFullYear();
+      let birthday = new Date(currentYear, 3, 8); // April 8th (month is 0-indexed)
       
-      const distance = tomorrow.getTime() - now;
+      // If birthday has passed this year, set it for next year
+      if (birthday < today) {
+        birthday = new Date(currentYear + 1, 3, 8);
+      }
+
+      const distance = birthday.getTime() - now;
 
       if (distance > 0) {
         const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -29,11 +30,8 @@ export default function CountdownTimer({ onCountdownEnd }: CountdownTimerProps) 
 
         setTimeLeft({ days, hours, minutes, seconds });
       } else {
-        // Birthday is here!
+        // Birthday is today!
         setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        if (onCountdownEnd) {
-          onCountdownEnd();
-        }
       }
     };
 
