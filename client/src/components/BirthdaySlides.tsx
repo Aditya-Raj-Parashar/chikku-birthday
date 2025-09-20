@@ -203,7 +203,7 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
                 my travel buddy, my confidante, and my dearest friend. 🌟
               </p>
               <p className="text-lg md:text-xl leading-relaxed text-foreground mb-6">
-                From our train journeys to street adventures, from festival celebrations to quiet moments, 
+                From our Adventure journeys to Telepathic communication, from festival celebrations to quiet moments, 
                 every memory with you is a treasure that I hold close to my heart. 💎
               </p>
               <p className="text-xl md:text-2xl font-medium text-primary">
@@ -246,7 +246,7 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
           variants={contentVariants}
           data-testid="title-birthday-wishes"
         >
-          Birthday Wishes for You 🌸
+          My Wishes for You 🌸
         </motion.h2>
         <motion.div 
           className="grid grid-cols-1 md:grid-cols-2 gap-6" 

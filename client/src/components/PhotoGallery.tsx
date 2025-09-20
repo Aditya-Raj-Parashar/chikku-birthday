@@ -32,12 +32,12 @@ export default function PhotoGallery() {
     },
     {
       src: streetAdventure,
-      caption: "Market adventures 🛍️",
+      caption: "Ghummi Ghummi 🛍️",
       description: "Fun times exploring markets and streets",
     },
     {
       src: festivalImage,
-      caption: "Festival celebrations 🎊",
+      caption: "Faaltu nhi mere se 😠🔪",
       description: "Special occasions and celebrations",
     },
   ];
