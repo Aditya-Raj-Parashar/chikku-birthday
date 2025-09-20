@@ -329,7 +329,7 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
             🎂🎈🎊🎁🌟
           </div>
         </motion.div>
-        
+
         <motion.div
           custom={1}
           initial="hidden"
@@ -339,7 +339,7 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
           <Card className="bg-card/90 backdrop-blur-sm shadow-2xl">
             <CardContent className="p-8">
               <p className="text-xl md:text-2xl text-foreground font-medium mb-6">
-                Thank you for being the most amazing cousin sister ever! 
+                Thank you for being the most amazing <s>cousin</s> sister ever! 
               </p>
               <p className="text-lg md:text-xl text-muted-foreground mb-6">
                 Here's to another year of adventures, laughter, and beautiful memories together! 
