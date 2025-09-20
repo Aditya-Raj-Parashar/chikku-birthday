@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 import CountdownTimer from "./CountdownTimer";
 import PhotoGallery from "./PhotoGallery";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,12 @@ interface BirthdaySlidesProps {
 }
 
 export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney }: BirthdaySlidesProps) {
+  const [countdownEnded, setCountdownEnded] = useState(false);
+
+  const handleCountdownEnd = () => {
+    setCountdownEnded(true);
+  };
+
   const slideVariants = {
     enter: { x: "100%", opacity: 0 },
     center: { x: 0, opacity: 1 },
@@ -115,9 +122,9 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
         >
           <Card className="bg-card/80 backdrop-blur-sm shadow-2xl">
             <CardContent className="p-8">
-              <CountdownTimer />
+              <CountdownTimer onCountdownEnd={handleCountdownEnd} />
               <p className="mt-6 text-lg md:text-xl text-foreground">
-                of celebration and joy! 🎉
+                {countdownEnded ? "🎉 IT'S YOUR BIRTHDAY! 🎉" : "of celebration and joy! 🎉"}
               </p>
             </CardContent>
           </Card>
@@ -129,12 +136,22 @@ export default function BirthdaySlides({ currentSlide, nextSlide, restartJourney
           variants={contentVariants}
         >
           <Button 
-            className="bg-secondary hover:bg-secondary/80 text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium transition-all hover:scale-105" 
-            onClick={nextSlide}
+            className={`px-8 py-4 rounded-full text-lg font-medium transition-all ${
+              countdownEnded 
+                ? "bg-secondary hover:bg-secondary/80 text-secondary-foreground hover:scale-105 cursor-pointer" 
+                : "bg-muted text-muted-foreground cursor-not-allowed opacity-50"
+            }`}
+            onClick={countdownEnded ? nextSlide : undefined}
+            disabled={!countdownEnded}
             data-testid="button-continue"
           >
-            Continue →
+            {countdownEnded ? "Continue →" : "Wait for the countdown... ⏰"}
           </Button>
+          {!countdownEnded && (
+            <p className="text-sm text-muted-foreground mt-4">
+              The journey continues when your birthday arrives! 🎂
+            </p>
+          )}
         </motion.div>
       </div>
     </div>,
