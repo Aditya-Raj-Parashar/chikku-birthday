@@ -15,7 +15,7 @@ export default function PhotoGallery() {
     },
     {
       src: trainImage2,
-      caption: "Cozy train memories 🛤️",
+      caption: "Always watching you 🛤️",
       description: "Comfortable moments in the train"
     },
     {
@@ -25,7 +25,7 @@ export default function PhotoGallery() {
     },
     {
       src: happyMoments2,
-      caption: "Cool and confident! 😎",
+      caption: "Arre face kaha gya 🤯",
       description: "Our confident poses together"
     },
     {

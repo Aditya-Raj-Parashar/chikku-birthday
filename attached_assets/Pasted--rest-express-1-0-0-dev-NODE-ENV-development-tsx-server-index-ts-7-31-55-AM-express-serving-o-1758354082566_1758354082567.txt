@@ -1,0 +1,67 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+7:31:55 AM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+7:36:00 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q
+7:36:03 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x2)
+7:36:50 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x3)
+7:36:53 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x4)
+7:36:55 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x5)
+7:37:07 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x6)
+7:38:50 AM [vite] hmr update /src/components/PhotoGallery.tsx, /src/index.css?v=4wfnKQmXjYy5sEOhwde2q (x7)
+7:38:50 AM [vite] Internal server error: /home/runner/workspace/client/src/components/PhotoGallery.tsx: Unexpected token, expected "from" (9:0)
+
+   7 | import streetAdventure from "@assets/WhatsApp Image 2025-04-08 at 20.26.57_e45309b3_1758350052200.jpg";
+   8 | import choki
+>  9 | export default function PhotoGallery() {
+     | ^
+  10 |   const photos = [
+  11 |     {
+  12 |       src: trainImage1,
+  Plugin: vite:react-babel
+  File: /home/runner/workspace/client/src/components/PhotoGallery.tsx:9:0
+  7  |  import streetAdventure from "@assets/WhatsApp Image 2025-04-08 at 20.26.57_e45309b3_1758350052200.jpg";
+  8  |  import choki
+  9  |  export default function PhotoGallery() {
+     |  ^
+  10 |    const photos = [
+  11 |      {
+      at toParseError (/home/runner/workspace/node_modules/@babel/parser/src/parse-error.ts:95:45)
+      at raise (/home/runner/workspace/node_modules/@babel/parser/src/tokenizer/index.ts:1503:19)
+      at unexpected (/home/runner/workspace/node_modules/@babel/parser/src/tokenizer/index.ts:1543:16)
+      at expectContextual (/home/runner/workspace/node_modules/@babel/parser/src/parser/util.ts:114:12)
+      at parseImportSpecifiersAndAfter (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:3174:10)
+      at parseImport (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:3142:17)
+      at parseImport (/home/runner/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3011:28)
+      at parseStatementContent (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:642:25)
+      at parseStatementContent (/home/runner/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:3185:20)
+      at parseStatementLike (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:477:17)
+      at parseModuleItem (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:414:17)
+      at parseBlockOrModuleBlockBody (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:1438:16)
+      at parseBlockBody (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:1412:10)
+      at parseProgram (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:229:10)
+      at parseTopLevel (/home/runner/workspace/node_modules/@babel/parser/src/parser/statement.ts:203:25)
+      at parse (/home/runner/workspace/node_modules/@babel/parser/src/parser/index.ts:93:10)
+      at parse (/home/runner/workspace/node_modules/@babel/parser/src/plugins/typescript/index.ts:4309:20)
+      at parse (/home/runner/workspace/node_modules/@babel/parser/src/index.ts:92:38)
+      at parser (/home/runner/workspace/node_modules/@babel/core/src/parser/index.ts:28:19)
+      at parser.next (<anonymous>)
+      at normalizeFile (/home/runner/workspace/node_modules/@babel/core/src/transformation/normalize-file.ts:49:24)
+      at normalizeFile.next (<anonymous>)
+      at run (/home/runner/workspace/node_modules/@babel/core/src/transformation/index.ts:40:36)
+      at run.next (<anonymous>)
+      at transform (/home/runner/workspace/node_modules/@babel/core/src/transform.ts:29:20)
+      at transform.next (<anonymous>)
+      at step (/home/runner/workspace/node_modules/gensync/index.js:261:32)
+      at /home/runner/workspace/node_modules/gensync/index.js:273:13
+      at async.call.result.err.err (/home/runner/workspace/node_modules/gensync/index.js:223:11)
+      at /home/runner/workspace/node_modules/gensync/index.js:189:28
+      at <anonymous> (/home/runner/workspace/node_modules/@babel/core/src/gensync-utils/async.ts:90:7)
+      at /home/runner/workspace/node_modules/gensync/index.js:113:33
+      at step (/home/runner/workspace/node_modules/gensync/index.js:287:14)
+      at /home/runner/workspace/node_modules/gensync/index.js:273:13
+      at async.call.result.err.err (/home/runner/workspace/node_modules/gensync/index.js:223:11)
