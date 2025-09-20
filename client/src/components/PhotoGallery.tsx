@@ -11,37 +11,40 @@ export default function PhotoGallery() {
     {
       src: trainImage1,
       caption: "Train adventures together 🚂",
-      description: "Beautiful moments during our train journey"
+      description: "Beautiful moments during our train journey",
     },
     {
       src: trainImage2,
       caption: "Always watching you 🛤️",
-      description: "Comfortable moments in the train"
+      description: "Comfortable moments in the train",
     },
     {
       src: happyMoments1,
       caption: "Always smiling together 😊",
-      description: "Happy moments that we cherish"
+      description: "Happy moments that we cherish",
     },
     {
       src: happyMoments2,
       caption: "Arre face kaha gya 🤯",
-      description: "Our confident poses together"
+      description: "Our confident poses together",
     },
     {
       src: streetAdventure,
       caption: "Market adventures 🛍️",
-      description: "Fun times exploring markets and streets"
+      description: "Fun times exploring markets and streets",
     },
     {
       src: trainImage1,
       caption: "Festival celebrations 🎊",
-      description: "Special occasions and celebrations"
-    }
+      description: "Special occasions and celebrations",
+    },
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="photo-gallery">
+    <div
+      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      data-testid="photo-gallery"
+    >
       {photos.map((photo, index) => (
         <motion.div
           key={index}
@@ -54,8 +57,8 @@ export default function PhotoGallery() {
           <Card className="bg-card rounded-2xl shadow-lg overflow-hidden">
             <CardContent className="p-4">
               <div className="relative overflow-hidden rounded-xl mb-3">
-                <img 
-                  src={photo.src} 
+                <img
+                  src={photo.src}
                   alt={photo.description}
                   className="w-full h-48 object-cover transition-transform duration-300 hover:scale-110"
                   data-testid={`photo-${index}`}
